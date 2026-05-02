@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 الإحصاء - الأسبوع الأول: دمج المحاضرة الأصلية مع الملخص الشامل</title>
+    <!-- MathJax لكتابة المعادلات الرياضية -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #BFA47E;  /* خلفية بيج غامق حسب طلبك */
+            font-family: 'Segoe UI', 'Tahoma', 'DejaVu Sans', 'Cairo', sans-serif;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #DBC6A8;  /* بيج فاتح للكتاب */
+            backdrop-filter: blur(2px);
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+            padding: 30px 35px;
+            border: 1px solid #ffffffaa;
+        }
+        h1 {
+            font-size: 34px;
+            background: linear-gradient(135deg, #0b2b44, #1b6b8f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border-right: 8px solid #ff914d;
+            padding-right: 20px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-size: 28px;
+            margin: 35px 0 15px 0;
+            background: linear-gradient(120deg, #1e3c72, #2a5298);
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 60px;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h3 {
+            font-size: 23px;
+            margin: 25px 0 10px 0;
+            color: #1b4d6e;
+            border-right: 6px solid #ffaa44;
+            padding-right: 18px;
+        }
+        .original {
+            background: #fff6e0;
+            border-left: 6px solid #ffb347;
+            padding: 12px 18px;
+            margin: 18px 0 6px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #2c3e4e;
+            direction: ltr;
+            text-align: left;
+            border-radius: 18px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .translation {
+            background: #e3f0ff;
+            border-right: 6px solid #2a71d0;
+            padding: 12px 18px;
+            margin: 6px 0 12px 0;
+            font-size: 1rem;
+            color: #022b49;
+            border-radius: 18px;
+        }
+        .example-box {
+            background: #e8f5e9;
+            border: 1px solid #81c784;
+            padding: 15px 20px;
+            margin: 15px 0 25px 40px;
+            border-radius: 24px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+        .example-box::before {
+            content: "📚 أمثلة إضافية مفصلة (مترجمة بالكامل):";
+            display: block;
+            font-weight: bold;
+            color: #1b5e20;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed #a5d6a7;
+            padding-bottom: 5px;
+        }
+        .summary-card {
+            background: #fef9e6;
+            border-radius: 28px;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-right: 10px solid #ff914d;
+        }
+        .summary-card h3 {
+            margin-top: 0;
+        }
+        .two-columns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .col {
+            flex: 1;
+            background: #ffffffcc;
+            border-radius: 24px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .icon-list {
+            list-style: none;
+            padding-right: 0;
+        }
+        .icon-list li {
+            margin: 10px 0;
+            font-size: 1.05rem;
+        }
+        .chart-container {
+            background: #fef9e6;
+            border-radius: 28px;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .bar-chart {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .bar {
+            width: 70px;
+            background: linear-gradient(0deg, #1f77b4, #4dafcf);
+            border-radius: 12px 12px 0 0;
+            color: white;
+            text-align: center;
+            padding-top: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .color-badge {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+            border-radius: 20px;
+            margin-left: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        th {
+            background: #2c6e9e;
+            color: white;
+            padding: 12px;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .stem-leaf {
+            font-family: monospace;
+            background: #1e2a36;
+            color: #d4f1ff;
+            padding: 15px;
+            border-radius: 24px;
+            direction: ltr;
+            text-align: left;
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #cbdbe6;
+            color: #2c5a6e;
+        }
+        hr {
+            margin: 25px 0;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            .example-box { margin-right: 0; }
+        }
+        /* تنسيق صندوق القانون الجديد */
+        .law-card {
+            background: #e6eefa;
+            border-right: 5px solid #ffaa44;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 16px;
+            direction: ltr;
+            text-align: left;
+        }
+        .law-card strong {
+            color: #1b4d6e;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        .math-equation {
+            font-size: 1.2rem;
+            color: #022b49;
+            margin: 10px 0;
+            background: #ffffffcc;
+            padding: 8px;
+            border-radius: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📊 الإحصاء التمهيدي – الأسبوع الأول<br>📌 الدمج الكامل للمحاضرة الأصلية + الملخص الشامل + القوانين الرياضية</h1>
+    <p style="font-size:1.1rem;">يحتوي هذا الملف على <strong>كل كلمة وكل فقرة</strong> من <code>Week 1 lectures (1).pdf</code> مع ترجمة عربية أسفل كل فقرة، بالإضافة إلى <strong>ملخص منظم</strong> بأيقونات وجداول، وأمثلة إضافية مترجمة بالكامل، ورسوم بيانية ملونة (أعمدة، ساق وأوراق، دائري)، <strong>وجميع القوانين الرياضية</strong> لكل مقياس.</p>
+
+    <!-- ============= القسم 1: الإحصاء الوصفي والاستنتاجي (النص الأصلي + الملخص) ============= -->
+    <h2>📌 أولاً: أنواع الإحصاء (Type of Statistics)</h2>
+    
+    <div class="original">Type of Statistics:</div>
+    <div class="translation">أنواع الإحصاء:</div>
+    
+    <div class="original">Descriptive statistics → [1] Summarizing data (tables, graphs) [2] Describe the characteristic of data (mean (x̄), variance (s²), standard deviation(s)</div>
+    <div class="translation">الإحصاء الوصفي ← [1] تلخيص البيانات (جداول، رسوم بيانية) [2] وصف خاصية البيانات (المتوسط (x̄)، التباين (s²)، الانحراف المعياري (s).</div>
+    
+    <!-- إضافة قانون الانحراف المعياري -->
+    <div class="law-card">
+        <strong>📐 قانون الانحراف المعياري للعينة (Sample Standard Deviation):</strong>
+        <div class="math-equation">
+            \[ s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n-1}} \]
+        </div>
+        <p><strong>بالعربية:</strong> الانحراف المعياري = الجذر التربيعي لمتوسط مربعات الانحرافات عن المتوسط.</p>
+    </div>
+    
+    <!-- ملخص من تصميم المستخدم -->
+    <div class="summary-card">
+        <h3>📊 الإحصاء الوصفي – Descriptive Statistics</h3>
+        <p><strong>بالإنجليزية:</strong> Descriptive Statistics: Summarizing data (tables, graphs) and describing characteristics of data (mean x̄, variance s², standard deviation s).</p>
+        <p><strong>الشرح بالعربية:</strong> الإحصاء الوصفي: يُستخدم لوصف وتلخيص البيانات المجمّعة دون استخلاص نتائج عامة. يشمل: الجداول والرسوم البيانية، والمتوسط والتباين والانحراف المعياري.</p>
+        <p><strong>أمثلة إضافية:</strong><br>
+        ◀ جدول يُظهر توزيع درجات 30 طالباً في الامتحان → إحصاء وصفي.<br>
+        ◀ رسم بياني يوضح مبيعات شركة كل شهر → إحصاء وصفي.<br>
+        ◀ قول أن متوسط الراتب في شركة ما هو 5000 دولار → إحصاء وصفي.</p>
+    </div>
+    
+    <div class="original">2) Inferential Statistics → to make conclusions about the population → estimation testing of statistical hypothesis probability</div>
+    <div class="translation">الإحصاء الاستدلالي ← استخلاص استنتاجات حول المجتمع ← تقدير، اختبار الفرضيات الإحصائية، الاحتمالات.</div>
+    
+    <div class="summary-card">
+        <h3>🔬 الإحصاء الاستنتاجي – Inferential Statistics</h3>
+        <p><strong>بالإنجليزية:</strong> Inferential Statistics: to make conclusions about the population → estimation, testing of statistical hypothesis, probability.</p>
+        <p><strong>الشرح بالعربية:</strong> الإحصاء الاستنتاجي (الاستدلالي): يستخدم بيانات العينة للاستنتاج واتخاذ قرارات حول المجتمع الكامل. يشمل: التقدير، اختبار الفرضيات الإحصائية، الاحتمالات.</p>
+        <p><strong>أمثلة إضافية:</strong><br>
+        ◀ بعد دراسة عينة من 500 شخص نستنتج أن 60% من سكان المدينة يفضلون منتجاً معيناً → استنتاجي.<br>
+        ◀ اختبار ما إذا كان دواء جديد فعّال بناءً على تجربة على 100 مريض → استنتاجي.<br>
+        ◀ تقدير متوسط دخل جميع المواطنين بناءً على عينة → استنتاجي.</p>
+    </div>
+    
+    <!-- ============= القسم 2: أنواع البيانات ============= -->
+    <h2>📋 ثانياً: أنواع البيانات (Types of Data)</h2>
+    
+    <div class="original">Qualitative data → [1] Types of cars (non numerical) [2] colors [3] Gender [4] car number (?))</div>
+    <div class="translation">البيانات النوعية ← [1] أنواع السيارات (غير رقمية) [2] الألوان [3] الجنس [4] رقم السيارة (كرمز).</div>
+    
+    <div class="original">Quantitative data → [1] Lengths (numerical) [2] weights</div>
+    <div class="translation">البيانات الكمية ← [1] الأطوال (رقمية) [2] الأوزان.</div>
+    
+    <div class="original">Discrete → Countable (its domain is integers) Ex: [1] Number of stars in the space [2] Number of students in a class</div>
+    <div class="translation">بيانات متقطعة (منفصلة) ← قابلة للعد، مجالها أعداد صحيحة. مثال: عدد النجوم في الفضاء، عدد الطلاب في الفصل.</div>
+    
+    <div class="original">Continuous → measurable (its domain is interval) Ex: [1] Height [2] weight</div>
+    <div class="translation">بيانات مستمرة ← قابلة للقياس، مجالها فترة. مثال: الطول، الوزن.</div>
+    
+    <!-- ملخص أنواع البيانات على طريقة المستخدم -->
+    <div class="summary-card">
+        <h3>🎨 أنواع البيانات – Types of Data</h3>
+        <div class="two-columns">
+            <div class="col">
+                <h4>🟡 البيانات النوعية (Qualitative)</h4>
+                <ul class="icon-list">
+                    <li>• أنواع السيارات 🚗</li>
+                    <li>• الألوان 🎨</li>
+                    <li>• الجنس (ذكر/أنثى)</li>
+                    <li>• الجنسية 🌍</li>
+                </ul>
+                <p><strong>أمثلة إضافية:</strong> المذاق (حلو، حامض)، الديانة، مستوى الرضا.</p>
+            </div>
+            <div class="col">
+                <h4>🔵 البيانات الكمية (Quantitative)</h4>
+                <p><strong>متقطعة (Discrete):</strong> عدد الطلاب 👨‍🎓، عدد النجوم ⭐، عدد السيارات.</p>
+                <p><strong>مستمرة (Continuous):</strong> الطول 📏، الوزن ⚖️، درجة الحرارة، الزمن.</p>
+                <p><strong>الفرق:</strong> المتقطعة <strong>أعداد صحيحة</strong> (مثل 3 أطفال)، المستمرة <strong>قيم كسرية</strong> (مثل 1.75 متر).</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="example-box">
+        ✅ <strong>أمثلة مترجمة بالكامل للبيانات المتقطعة والمستمرة:</strong><br>
+        • متقطعة: عدد المرات التي اشتريت فيها قهوة في الأسبوع (0,1,2,...).<br>
+        • متقطعة: عدد الأخطاء في برنامج حاسوبي.<br>
+        • مستمرة: المسافة بين مدينتين (325.7 كم).<br>
+        • مستمرة: نسبة الرطوبة (65.3%).
+    </div>
+    
+    <!-- مخطط أعمدة ملون -->
+    <div class="chart-container">
+        <h3>📊 رسم بياني شريطي ملون (بيانات كمية مستمرة)</h3>
+        <div class="bar-chart">
+            <div class="bar" style="height: 80px;">20</div>
+            <div class="bar" style="height: 140px;">35</div>
+            <div class="bar" style="height: 200px;">50</div>
+            <div class="bar" style="height: 120px;">30</div>
+            <div class="bar" style="height: 90px;">25</div>
+        </div>
+        <div class="legend"><span><span class="color-badge" style="background:#1f77b4;"></span> التكرار (عدد الأفراد)</span></div>
+        <p>توضيح: الفئة الثالثة (50 فرداً) هي الأعلى تكراراً.</p>
+    </div>
+    
+    <!-- ============= القسم 3: أشكال البيانات (الخام، ساق وأوراق) ============= -->
+    <h2>📄 ثالثاً: أشكال البيانات (Forms of Data)</h2>
+    
+    <div class="original">In general, data takes one of the following forms: 1- Raw data 5,5,6,7,11,14,17,17,17,25,30,30,30</div>
+    <div class="translation">بشكل عام، تأتي البيانات بأحد الأشكال التالية: 1- البيانات الخام: 5,5,6,7,11,14,17,17,17,25,30,30,30.</div>
+    
+    <div class="original">2- Stem and leaf diagram (Key: 1/1 represent 11).</div>
+    <div class="translation">2- مخطط الساق والأوراق. (المفتاح: 1/1 يعني 11).</div>
+    
+    <!-- ملخص الساق والأوراق -->
+    <div class="summary-card">
+        <h3>🌿 مخطط الساق والورقة – Stem and Leaf Diagram</h3>
+        <p><strong>بالإنجليزية:</strong> Stem and Leaf diagram: Key 1|1 represents 11.</p>
+        <p><strong>الشرح بالعربية:</strong> طريقة لتنظيم البيانات حيث تمثل الأرقام اليسرى (الساق) العشرات والأرقام اليمنى (الورقة) الآحاد.</p>
+        <p><strong>مثال من المحاضرة:</strong></p>
+        <div class="stem-leaf">
+            الساق | الأوراق<br>
+            0 | 5 5 6 7<br>
+            1 | 1 4 7 7 7<br>
+            2 | 5<br>
+            3 | 0 0 0<br>
+            المفتاح: 1|1 = 11
+        </div>
+        <p><strong>شرح المثال:</strong><br>
+        • الساق 0 والأوراق 5,5,6,7 → تمثل: 5,5,6,7<br>
+        • الساق 1 والأوراق 1,4,7,7,7 → تمثل: 11,14,17,17,17<br>
+        • الساق 2 والورقة 5 → تمثل: 25<br>
+        • الساق 3 والأوراق 0,0,0 → تمثل: 30,30,30</p>
+    </div>
+    
+    <!-- ============= القسم 4: طرق تنظيم البيانات (تصنيف، جدولة، بياني) ============= -->
+    <h2>🗂️ رابعاً: طرق تنظيم البيانات (Methods to Organize Data)</h2>
+    
+    <div class="original">1) Classification: arranging data in groups or classes</div>
+    <div class="translation">1) التصنيف: ترتيب البيانات في مجموعات أو فئات.</div>
+    
+    <div class="original">2) Tabulation: arranging data in table (rows & columns)</div>
+    <div class="translation">2) الجدولة: ترتيب البيانات في جدول (صفوف وأعمدة).</div>
+    
+    <div class="summary-card">
+        <h3>🗂️ التصنيف (Classification) + 📋 الجدولة (Tabulation) + 📈 التمثيل البياني (Graphical)</h3>
+        <div class="two-columns">
+            <div class="col">
+                <h4>التصنيف</h4>
+                <p>ترتيب البيانات في مجموعات حسب معيار. مثال: تصنيف الدرجات (A, A-, B+, ...).</p>
+                <p><strong>أمثلة:</strong> تصنيف الأعمار (شباب، وسط، كبار)، تصنيف الرواتب (منخفض، متوسط، مرتفع).</p>
+            </div>
+            <div class="col">
+                <h4>الجدولة</h4>
+                <p>عرض البيانات في جدول من صفوف وأعمدة.</p>
+                <table>
+                    <tr><th>x</th><th>f</th></tr>
+                    <tr><td>1</td><td>10</td></tr>
+                    <tr><td>2</td><td>7</td></tr>
+                    <tr><td>3</td><td>20</td></tr>
+                    <tr><td>4</td><td>13</td></tr>
+                    <tr><td>5</td><td>12</td></tr>
+                </table>
+                <p>x: القيمة، f: عدد مرات التكرار.</p>
+            </div>
+        </div>
+        <h4>📈 التمثيل البياني</h4>
+        <p>يشمل: المخطط الدائري (Pie Chart)، المنحنى (Curve)، الهيستوجرام (Histogram).</p>
+        <div class="chart-container" style="background:#f0f0f0;">
+            <svg width="200" height="200" viewBox="0 0 40 40" style="margin: 0 auto; display: block;">
+                <circle cx="20" cy="20" r="16" fill="#f5a623" stroke="white" stroke-width="1.5" />
+                <path d="M20 20 L20 4 A16 16 0 0 1 35 12 Z" fill="#4a90e2" />
+                <path d="M20 20 L35 12 A16 16 0 0 1 28 34 Z" fill="#50e3c2" />
+                <path d="M20 20 L28 34 A16 16 0 0 1 4 34 Z" fill="#d0021b" />
+                <text x="24" y="12" font-size="3" fill="white">50%</text>
+            </svg>
+            <div class="legend">
+                <span><span class="color-badge" style="background:#4a90e2;"></span> بيانات كمية</span>
+                <span><span class="color-badge" style="background:#50e3c2;"></span> بيانات نوعية</span>
+                <span><span class="color-badge" style="background:#d0021b;"></span> أخرى</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الأمثلة الإضافية الكثيرة -->
+    <div class="example-box">
+        ✅ <strong>أمثلة إضافية شاملة (مترجمة بالكامل):</strong><br>
+        • <strong>المتوسط الحسابي:</strong> أعمار 5 أشخاص: 20, 25, 30, 35, 40 → المتوسط = 30 سنة.<br>
+        • <strong>التباين والانحراف المعياري:</strong> درجات اختبار: 10, 12, 14 → التباين ≈ 2.67، الانحراف المعياري ≈ 1.63.<br>
+        • <strong>ساق وأوراق آخر:</strong> بيانات 22, 23, 27, 31, 32, 34, 38, 41 → الساق 2|2 3 7، الساق 3|1 2 4 8، الساق 4|1.<br>
+        • <strong>تصنيف + جدولة:</strong> تصنيف الموظفين حسب القسم (مبيعات، تقنية، موارد بشرية) ثم جدولة رواتبهم.
+    </div>
+    
+    <!-- ============= إضافة القوانين الأساسية لمقاييس النزعة المركزية (جديدة) ============= -->
+    <h2>🧮 القوانين الأساسية لمقاييس النزعة المركزية</h2>
+    
+    <div class="summary-card">
+        <h3>📍 1. قانون الوسط الحسابي (Arithmetic Mean)</h3>
+        <p><strong>للبيانات غير المبوبة (Raw Data):</strong></p>
+        <div class="math-equation">
+            \[ \bar{x} = \frac{\sum_{i=1}^{n} x_i}{n} \]
+        </div>
+        <p>حيث: \(\bar{x}\) = الوسط الحسابي، \(x_i\) = القيم، \(n\) = عدد القيم.</p>
+        <p><strong>للبيانات المبوبة (في جدول تكراري):</strong></p>
+        <div class="math-equation">
+            \[ \bar{x} = \frac{\sum f_i \cdot m_i}{\sum f_i} \]
+        </div>
+        <p>حيث: \(f_i\) = التكرار، \(m_i\) = مركز الفئة.</p>
+        
+        <h3>📍 2. قانون الوسيط (Median)</h3>
+        <p><strong>للبيانات غير المبوبة:</strong><br>
+        • إذا كان \(n\) فردياً: ترتيب الوسيط = \(\frac{n+1}{2}\) → القيمة نفسها.<br>
+        • إذا كان \(n\) زوجياً: الوسيط = متوسط القيمتين في الترتيب \(\frac{n}{2}\) و \(\frac{n}{2}+1\).</p>
+        <p><strong>للبيانات المبوبة:</strong></p>
+        <div class="math-equation">
+            \[ \text{Median} = L + \left( \frac{\frac{n}{2} - cf}{f} \right) \times w \]
+        </div>
+        <p>حيث: \(L\) = الحد الأدنى الحقيقي للفئة الوسيطية، \(cf\) = التكرار التراكمي قبل الفئة الوسيطية، \(f\) = تكرار الفئة الوسيطية، \(w\) = طول الفئة.</p>
+        
+        <h3>📍 3. المنوال (Mode)</h3>
+        <p>• للبيانات غير المبوبة: القيمة الأكثر تكراراً.<br>
+        • للبيانات المبوبة: مركز الفئة الأكثر تكراراً.<br>
+        <strong>صيغة تقريبية للمنوال في الجداول التكرارية (اختياري):</strong></p>
+        <div class="math-equation">
+            \[ \text{Mode} \approx L + \left( \frac{\Delta_1}{\Delta_1 + \Delta_2} \right) \times w \]
+        </div>
+        <p>حيث: \(\Delta_1\) = الفرق بين تكرار الفئة المنوالية والتي تليها، \(\Delta_2\) = الفرق بين تكرار الفئة المنوالية والتي تسبقها.</p>
+    </div>
+    
+    <!-- ملخص سريع في نهاية الملف -->
+    <div class="summary-card">
+        <h3>📋 ملخص سريع للمحاضرة</h3>
+        <div class="two-columns">
+            <div class="col">📊 الإحصاء = علم جمع وتنظيم وتحليل وتفسير البيانات</div>
+            <div class="col">👥 مجتمع وعينة: المجتمع = الكل، العينة = جزء</div>
+            <div class="col">📈 نوعا الإحصاء: وصفي (يصف) واستنتاجي (يستنتج)</div>
+            <div class="col">🗂️ أنواع البيانات: نوعية (غير رقمية) وكمية (متقطعة أو مستمرة)</div>
+            <div class="col">📋 تمثيل البيانات: جدول، ساق وورقة، تصنيف، رسوم بيانية</div>
+            <div class="col">🔢 معامل (Parameter) للمجتمع وإحصاء (Statistic) للعينة</div>
+        </div>
+    </div>
+    
+    <hr>
+    <footer>
+        ✅ تم دمج المحتوى الأصلي للمحاضرة (كل فقرة مع ترجمتها) مع الملخص المنظم الذي أرسلته.<br>
+        📚 جميع الأمثلة مترجمة بالكامل، وجميع الرسوم البيانية ملونة، و<strong>جميع القوانين الرياضية الأساسية لمقاييس النزعة المركزية مضافة</strong>.<br>
+        🖨️ يمكنك طباعة هذه الصفحة أو حفظها كملف PDF من خلال المتصفح.
+    </footer>
+</div>
+</body>
+</html>
